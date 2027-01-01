@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>How the kill numbers were worked out</title>
+<meta name="claude:search" content="The working behind the view and follower numbers at month three and month six for a set of short video shows. It gives the sources, the sums step by step, the assumptions and two graphs of followers over time. A dark page of tables and calculations, like a method note.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:#080A14;color-scheme:dark}</style></head><body>
+<style>@font-face{font-family:'KP Hind';font-weight:400;font-display:swap;src:url(media/hind-400.woff2) format('woff2')}@font-face{font-family:'KP Hind';font-weight:600;font-display:swap;src:url(media/hind-600.woff2) format('woff2')}@font-face{font-family:'KP Mono';font-weight:100 900;font-display:swap;src:url(media/mono.woff2) format('woff2')}
+.kp{--ink:#080A14;--y:#FFA01E;--t:#23CDE1;--w:#F2F4FA;--m:#A3A9BD;--l:#23273A;--gut:clamp(18px,5cqi,72px);--h:clamp(380px,calc(100svh - 84px),900px);   
+  overflow-x:clip;
+  container:kp/inline-size;background:var(--ink);color:var(--w);font:400 17px/1.62 'KP Hind','Hind',system-ui,sans-serif;text-align:left;-webkit-text-size-adjust:100%}
+.kp *,.kp *::before,.kp *::after{box-sizing:border-box;min-width:0}
+.kp h1,.kp h2,.kp h3,.kp p,.kp ul,.kp dl,.kp dd,.kp figure{margin:0;padding:0}
+.kp img,.kp video{display:block;width:100%;height:auto;max-width:100%}
+.kp a{color:var(--t);text-underline-offset:3px}
+.kp b{font-weight:600}
+.kp .kp-beta{background:#C62828;color:#fff;font-weight:600;font-size:17px;line-height:1.4;text-align:center;padding:12px var(--gut)}
+.kp .kp-back{padding-top:14px}
+.kp .kp-back a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--w);font-weight:600;font-size:16px;text-decoration:none}
+.kp .kp-back a:hover{color:var(--t)}
+.kp .kp-back+.kp-top{padding-top:clamp(16px,3cqi,40px)}
+.kp .kp-in{max-width:1240px;margin:0 auto;padding:0 var(--gut)}
+.kp h1,.kp h2,.kp h3,.kp .kp-when{font-family:'KP Mono','Geist Mono',ui-monospace,Menlo,monospace}
+.kp h1{font-size:clamp(28px,4.6cqi,52px);line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.kp h1 i,.kp h2 i{font-style:normal;color:var(--t)}
+.kp h2{font-size:clamp(23px,2.7cqi,32px);line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.kp h3{font-size:18px;line-height:1.4;font-weight:600}
+.kp .kp-when{font-size:15px;line-height:1.5;color:var(--m)}
+.kp .kp-top{padding-block:clamp(40px,7cqi,88px) clamp(8px,2cqi,24px)}
+.kp .kp-top p{margin-top:12px;font-size:19px;color:var(--m)}
+.kp .kp-s{padding-block:clamp(40px,6cqi,80px)}
+.kp .kp-top+.kp-s{padding-top:clamp(24px,3cqi,40px)}
+.kp .kp-h{margin-bottom:clamp(22px,3cqi,36px)}
+.kp .kp-h h2{display:inline;margin-right:16px}
+.kp .kp-cap{max-width:62ch;overflow-wrap:anywhere}
+.kp .kp-cap h3{margin-bottom:10px;color:var(--m);font-size:15px}
+.kp .kp-cap p+p{margin-top:1em}
+.kp .kp-cap .kp-yt{margin-bottom:24px;font-weight:600}
+.kp .kp-cap .kp-note{margin-top:24px;padding-top:16px;border-top:1px solid var(--l);color:var(--m);font-size:16px}
+.kp .kp-reel{display:grid;gap:clamp(20px,3cqi,40px)}
+.kp .kp-v,.kp .kp-c2{position:relative;width:min(100%,calc(var(--h)*9/16));margin-inline:auto}
+.kp .kp-v video{background:#000;aspect-ratio:9/16;height:auto}
+.kp .kp-full{position:absolute;top:10px;right:10px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(8,10,20,.72);color:#fff;cursor:pointer;display:grid;place-items:center}
+.kp .kp-snd{display:block;margin-bottom:24px;min-height:44px;padding:0 20px;border:0;border-radius:22px;background:var(--y);color:var(--ink);font:600 16px/44px 'KP Hind','Hind',sans-serif;cursor:pointer}
+.kp .kp-snd[hidden]{display:block;visibility:hidden}
+.kp svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.kp button:focus-visible,.kp a:focus-visible,.kp .kp-rail:focus-visible{outline:3px solid var(--t);outline-offset:3px}
+.kp .kp-car{display:grid;gap:clamp(24px,4cqi,56px)}
+.kp .kp-one{width:min(100%,calc((var(--h) - 94px)*3/4));margin-inline:auto}
+.kp .kp-fr{position:relative;overflow:hidden}
+.kp .kp-rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y}
+.kp .kp-rail::-webkit-scrollbar{display:none}
+.kp .kp-rail.kp-drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.kp .kp-rail figure{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+.kp .kp-rail img{-webkit-user-drag:none;user-select:none}
+.kp .kp-num{display:block;margin:0 0 8px;text-align:right;line-height:20px;font-size:14px;font-weight:600;color:var(--w);font-variant-numeric:tabular-nums}
+.kp .kp-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.kp .kp-nav button{flex:none;width:44px;height:44px;border:1px solid #4A5068;border-radius:50%;background:none;color:var(--w);cursor:pointer;display:grid;place-items:center;padding:0}
+.kp .kp-nav button:disabled{opacity:.35;cursor:default}
+.kp .kp-dots{display:flex;gap:7px}
+.kp .kp-dots span{width:7px;height:7px;border-radius:50%;background:#4A5068}
+.kp .kp-dots span.on{background:var(--y)}
+.kp .kp-cards{display:grid;gap:clamp(40px,5cqi,64px)}
+.kp .kp-card{display:grid;gap:20px;align-content:start}
+.kp .kp-card>img{width:min(100%,calc(var(--h)*3/4));align-self:start}
+
+.kp .kp-pdf img{outline:1px solid var(--l)}
+.kp .kp-pdf{display:grid;gap:clamp(16px,2.4cqi,32px);max-width:780px;margin:0 auto}
+.kp .kp-logo{display:grid;gap:clamp(12px,1.8cqi,24px)}
+.kp .kp-logo video{max-width:calc(var(--h)*9/16);margin-inline:auto}
+.kp .kp-logo video{aspect-ratio:9/16;background:var(--ink)}
+.kp .kp-logo>*{outline:1px solid var(--l)}
+.kp .kp-logo div{outline:0;display:grid;gap:inherit;align-content:space-between}
+.kp .kp-logo div img{outline:1px solid var(--l)}
+.kp .kp-a{border-top:1px solid var(--l);padding-block:clamp(26px,3.4cqi,44px);display:grid;gap:16px}
+.kp .kp-a:first-of-type{border-top:0;padding-top:0}
+.kp .kp-b{overflow-wrap:break-word}
+.kp .kp-b>p,.kp .kp-b>ul,.kp .kp-b>dl{max-width:70ch}
+.kp h4,.kp h5,.kp figcaption{margin:0;padding:0;font-family:'KP Mono','Geist Mono',ui-monospace,monospace;font-weight:600;line-height:1.4}
+.kp h4{font-size:17px;color:var(--y)}.kp h5{font-size:15px}.kp figcaption{font-size:15px;margin-bottom:10px}
+.kp .kp-b>h4{margin-top:2.4em}.kp .kp-b>h5{margin-top:1.8em}.kp .kp-b>h4+*,.kp .kp-b>h5+*{margin-top:.7em}
+.kp table{width:100%;max-width:70ch;border-collapse:collapse;font-size:16px;line-height:1.45;font-variant-numeric:tabular-nums}
+.kp th,.kp td{padding:10px 14px 10px 0;border-bottom:1px solid var(--l);text-align:left;vertical-align:top}
+.kp th{color:var(--m);font-weight:600;font-size:15px}
+.kp td:first-child{font-weight:600}
+.kp table.kp-wide{max-width:none;font-size:15px}
+.kp .kp-pair{display:grid;gap:28px}.kp .kp-pair table{font-size:15px}.kp .kp-pair td,.kp .kp-pair th{padding:7px 10px 7px 0}
+.kp .kp-sum{font:400 14px/1.6 'KP Mono','Geist Mono',ui-monospace,monospace;color:#D5D9E6;border-left:2px solid var(--l);padding-left:16px}
+.kp .kp-sum p{padding-left:1.4em;text-indent:-1.4em;overflow-wrap:anywhere}
+.kp .kp-sum p+p{margin-top:.35em}
+.kp .kp-b>*+*{margin-top:1em}
+.kp .kp-b ul{list-style:none}
+.kp .kp-b li{position:relative;padding-left:22px}
+.kp .kp-b li::before{content:'';position:absolute;left:1px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--y)}
+.kp .kp-b li+li{margin-top:.7em}
+.kp .kp-p{display:block;max-width:420px;margin-top:4px}
+.kp dl{display:grid;gap:0}
+.kp dl>div{display:grid;gap:0 20px;padding-block:9px}
+.kp dt{font-weight:600}
+.kp .kp-bar{display:inline-flex;gap:3px;vertical-align:-1px;margin:0 6px}
+.kp .kp-bar i{width:13px;height:13px;border:1.5px solid var(--t)}
+.kp .kp-bar i.on{background:var(--t)}
+.kp .kp-play{max-width:760px;margin:0 auto;font-size:17px}
+.kp .kp-play p{margin-top:14px}
+.kp .kp-play .WHO{margin-top:24px;text-align:center;font-weight:600;letter-spacing:.04em}
+.kp .kp-play .HOW{max-width:460px;margin:8px auto 0;text-align:center;color:var(--m)}
+.kp .kp-play .SAY{max-width:560px;margin:8px auto 0}
+.kp .kp-play .TALK{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px}.kp .kp-play .TALK b{color:var(--t)}.kp .kp-play .TALK i{font-style:normal;color:var(--m)}
+.kp .kp-play .TALK .kp-en{display:block;margin-top:2px;font-size:15px}.kp .kp-play.kp-wide-names .TALK{grid-template-columns:118px minmax(0,1fr)}
+.kp .kp-play .PLACE{margin-top:38px;font-weight:600;color:var(--y)}
+.kp .kp-play .PLACE:first-child{margin-top:0}
+.kp .kp-play .SUPER{font-weight:600;color:var(--t)}
+.kp .kp-play .CUT{text-align:right;color:var(--m)}
+.kp .kp-play .NOTE{margin:38px 0;padding:18px 0;border:solid var(--l,#23283a);border-width:1px 0;text-align:center;color:var(--m)}
+.kp .kp-row{display:grid;gap:clamp(24px,3.4cqi,44px)}.kp .kp-ep>.kp-b{margin-top:clamp(26px,3.4cqi,44px)}
+.kp .kp-pics{display:grid;gap:16px}
+.kp .kp-ep .kp-note:first-child{margin-top:0;border:0;padding:0}
+.kp .kp-ep .kp-cap .kp-yt{font-size:20px;line-height:1.45;margin-bottom:0}
+.kp .kp-logo16{display:grid;gap:clamp(12px,1.8cqi,24px)}
+.kp .kp-logo16>*{outline:1px solid var(--l);background:var(--ink)}
+.kp .kp-logo16 video{aspect-ratio:16/9}
+.kp .kp-box{padding:7px;background:linear-gradient(135deg,#FFA01E 0%,#FFA01E 50%,#23CDE1 50%,#23CDE1 100%)}
+.kp .kp-bi{background:#141A33;border-radius:26px 0 26px 0;padding:clamp(24px,4cqi,56px);display:grid;gap:clamp(34px,4.4cqi,56px)}
+.kp .kp-bi h2{color:var(--y);margin-bottom:18px}.kp .kp-bi h2~p{max-width:62ch}.kp .kp-bi h2~p+p{margin-top:.8em}
+.kp .kp-bi h3{margin-bottom:16px;font-size:20px}
+.kp .kp-id{display:grid;background:#F6F3EA;color:var(--ink);border-radius:18px;overflow:hidden;max-width:720px}
+.kp .kp-id>div{padding:clamp(20px,2.6cqi,32px);align-self:center}
+.kp .kp-ph{display:block;background:var(--t);padding:18px 14px 0}
+.kp .kp-ph img{max-width:330px;margin-inline:auto}
+.kp .kp-nm{font:700 24px/1.25 'KP Mono','Geist Mono',ui-monospace,monospace;letter-spacing:-.01em;margin-bottom:14px}
+.kp .kp-rw{display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px;padding-block:9px;border-top:1px solid #D5CFBF}.kp .kp-rw b{color:#5B5A55;font-weight:400}.kp .kp-rw span{font-weight:600}
+.kp .kp-jk,.kp .kp-tl{display:grid;gap:16px}
+.kp .kp-jk>div{background:var(--ink);border-radius:14px;padding:clamp(18px,2.2cqi,28px)}
+.kp .kp-jk h4{color:var(--w);margin-bottom:12px}
+.kp .kp-ln{display:grid;grid-template-columns:68px minmax(0,1fr);gap:10px;margin-top:7px}.kp .kp-ln b{color:var(--m)}.kp .kp-ln .popat,.kp .kp-ln .me{color:var(--t)}.kp .kp-ln .gudiya{color:var(--y)}
+.kp .kp-tl>div{display:grid;gap:14px;align-content:start}
+.kp .kp-pc{position:relative;display:block}.kp .kp-pc img{border-radius:14px}
+.kp .kp-pc em{position:absolute;left:12px;top:12px;padding:0 12px;border-radius:14px;background:var(--ink);color:var(--w);font:600 13px/28px 'KP Mono','Geist Mono',ui-monospace,monospace}
+.kp .kp-tl+p{margin-top:22px;max-width:62ch}
+.kp .kp-bi ul{list-style:none}.kp .kp-bi li{position:relative;padding-left:22px}.kp .kp-bi li+li{margin-top:.5em}
+.kp .kp-bi li::before{content:'';position:absolute;left:1px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--y)}
+@container kp (max-width:699px){
+.kp .kp-tl>div{grid-template-columns:118px minmax(0,1fr);align-items:center}.kp .kp-pc em{left:6px;top:6px;padding:0 8px;font-size:12px;line-height:22px}
+.kp .kp-c2{order:1}
+.kp .kp-sum{font-size:13px;padding-left:12px}
+.kp .kp-pair table,.kp .kp-pair th{font-size:14px}
+.kp table.kp-wide thead{display:none}.kp table.kp-wide,.kp .kp-wide tbody,.kp .kp-wide tr,.kp .kp-wide td{display:block}
+.kp .kp-wide tr{padding-block:12px;border-bottom:1px solid var(--l)}
+.kp .kp-wide td{display:flex;justify-content:space-between;gap:16px;border:0;padding:3px 0}.kp .kp-wide td::before{content:attr(data-l);color:var(--m);font-weight:400}}
+@container kp (min-width:700px){
+.kp .kp-reel{grid-template-columns:auto minmax(0,1fr)}.kp .kp-reel .kp-v,.kp .kp-reel .kp-c2{width:min(calc(var(--h)*9/16),44cqi);margin:0}.kp .kp-reel .kp-say{grid-column:1/-1}
+.kp .kp-car{grid-template-columns:auto minmax(0,1fr);align-items:end}.kp .kp-car .kp-one{width:min(calc((var(--h) - 94px)*3/4),56cqi);margin:0}.kp .kp-car .kp-cap{padding-bottom:60px}
+.kp .kp-logo{grid-template-columns:minmax(0,.632fr) minmax(0,1fr);max-width:min(1240px,calc(var(--h)*1.45 + 2*var(--gut)));margin-left:max(0px,calc((100cqi - 1240px)/2))}.kp .kp-logo video{max-width:none}
+.kp dl>div{grid-template-columns:170px minmax(0,1fr)}
+.kp .kp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kp .kp-id{grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}.kp .kp-ph{display:grid;align-items:end}.kp .kp-jk{grid-template-columns:repeat(2,minmax(0,1fr))}.kp .kp-tl{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.kp .kp-logo16{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kp .kp-row{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+@container kp (min-width:1000px){
+.kp .kp-reel{grid-template-columns:auto auto minmax(0,1fr)}.kp .kp-reel .kp-v,.kp .kp-reel .kp-c2{width:min(calc(var(--h)*9/16),31cqi)}.kp .kp-reel .kp-say{grid-column:auto}
+.kp .kp-card{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px}
+.kp .kp-three{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}.kp .kp-three .kp-card{grid-template-columns:minmax(0,1fr);gap:20px}
+.kp .kp-lone{grid-template-columns:minmax(0,1fr)}.kp .kp-lone .kp-card{grid-template-columns:min(calc(var(--h)*3/4),46cqi) minmax(0,1fr);gap:40px}.kp .kp-lone .kp-cap{max-width:56ch}
+.kp .kp-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kp .kp-a{grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:0 clamp(28px,4cqi,56px)}
+.kp .kp-a h3{max-width:22ch}}
+</style>
+<section class="kp" lang="en" aria-label="How the kill numbers were worked out"><div class="kp-in kp-back"><a href="../../#shows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to baethakAI</a></div><div class="kp-in kp-top"><h1>How the kill numbers were worked out</h1><p>For the short shows of baethakAI, which go to Instagram first. Worked out on 31 December 2026.</p></div>
+<div class="kp-s kp-text-s"><div class="kp-in kp-h"><h2>The numbers we use</h2></div><div class="kp-in"><div class="kp-b"><p>Views are the average views of the two or three episodes around the check.</p><h4>Month three</h4><table><thead><tr><th>Average views</th><th>What happens</th></tr></thead><tbody><tr><td data-l="Average views">Above 735</td><td data-l="What happens">Vigilant as usual. Head of media oversees it as usual</td></tr><tr><td data-l="Average views">478 to 735</td><td data-l="What happens">Vigilant, wake-up call. Head of media gets actively involved. No course correction</td></tr><tr><td data-l="Average views">Below 478</td><td data-l="What happens">Vigilant, wake-up call. Head of media gets actively involved. Course correction</td></tr><tr><td data-l="Average views">Followers of the whole account</td><td data-l="What happens">At least 459. The target is 918</td></tr></tbody></table><p>At month three the show is not closed, whatever the number.</p><h4>Month six</h4><table><thead><tr><th>Average views</th><th>What happens</th></tr></thead><tbody><tr><td data-l="Average views">Above 1,312</td><td data-l="What happens">Vigilant as usual. Head of media oversees it as usual</td></tr><tr><td data-l="Average views">852 to 1,312</td><td data-l="What happens">Vigilant, wake-up call. Head of media gets actively involved. No course correction</td></tr><tr><td data-l="Average views">Below 852</td><td data-l="What happens">The show is called off</td></tr><tr><td data-l="Average views">Followers of the whole account</td><td data-l="What happens">At least 918. The target is 1,836</td></tr></tbody></table><p>Followers are counted for the whole account, not for one show.</p><p>The same check comes every three months after month six, and the show can be closed at any of them. Two reds in a row are not carried.</p><p><b>Calculations and numbers are churned by Claude, and the targets are set by Darpan.</b></p></div></div></div>
+<div class="kp-s kp-text-s"><div class="kp-in kp-h"><h2>Where each number comes from</h2></div><div class="kp-in"><div class="kp-b"><p>A class of 100 is the picture used all through. Rank 100 Reels, or 100 accounts, by views. 'The one in the middle' is the 50th. 'Where the top 25 start' is the lowest of the best 25.</p><p><b>N1. 478 views.</b> The middle Reel of accounts with under 1,000 followers. <a href="https://getreelyze.com/research/instagram-reel-view-benchmarks" target="_blank" rel="noopener">Reelyze</a>: 2,058 Reels from 85 accounts, measured on 31 August 2026.</p><p><b>N2. Ten times.</b> The same page says of these smallest accounts: 'The distribution is skewed enough that the mean is roughly ten times the median in the smallest band.' Most Reels get little and a few get a lot, so the average sits far above the middle one. Followers come from all the views added up, and a total is the number of Reels times the average. So the follower sum uses the average, and the kill line uses the middle Reel.</p><p><b>N3. Five boxes of bigger accounts.</b> <a href="https://innexai.ai/data-lab/instagram-reels-views-by-follower-count" target="_blank" rel="noopener">Innex</a>: 13.86 lakh creators, 10 December 2026. For each box of followers it gives the middle account's usual Reel and where the top 25 start. The table is in step A, below.</p><p><b>N4. 1 and 2 followers for every 1,000 views.</b> <a href="https://creatortribune.com/how-to-get-more-followers-on-instagram" target="_blank" rel="noopener">Creator Tribune</a>: 16 creators, 10 September to 19 October 2026. The middle one gained about 1 follower for every 1,000 views, the top 25 start at about 2.</p><p><b>N5. 2.4 times, 7.4 times, 128 times.</b> <a href="https://withamplify.ai/free-tools/youtube-benchmarks/shorts/" target="_blank" rel="noopener">Amplify</a>: 'The top 25% beat them by 2.4×, the top 10% by 7.4× and the top 1% by 128×', where 'them' is the channel's own usual video. This is a page about YouTube Shorts.</p><p><b>N6. 32 Reels a month.</b> Four weeks of our own calendar.</p><p><b>N7. 20%.</b> Darpan's rule: a show within 20% of the top-25 line counts as on it.</p></div></div></div>
+<div class="kp-s kp-text-s"><div class="kp-in kp-h"><h2>The calculation</h2></div><div class="kp-in"><div class="kp-b"><h4>A. One line through the five boxes</h4><div class="kp-sum"><p>x = log10(followers at the middle of the box), middle = square root of (low end × high end)</p><p>y = log10(views)</p></div><table class=kp-wide><thead><tr><th>Box (followers)</th><th>middle of box</th><th>x</th><th>middle views</th><th>y (middle)</th><th>top-25 views</th><th>y (top 25)</th></tr></thead><tbody><tr><td data-l="Box (followers)">1,000 to 10,000</td><td data-l="middle of box">3,162.28</td><td data-l="x">3.500000</td><td data-l="middle views">2,251</td><td data-l="y (middle)">3.352375</td><td data-l="top-25 views">4,277</td><td data-l="y (top 25)">3.631139</td></tr><tr><td data-l="Box (followers)">10,000 to 50,000</td><td data-l="middle of box">22,360.68</td><td data-l="x">4.349485</td><td data-l="middle views">6,396</td><td data-l="y (middle)">3.805908</td><td data-l="top-25 views">14,475</td><td data-l="y (top 25)">4.160619</td></tr><tr><td data-l="Box (followers)">50,000 to 1,00,000</td><td data-l="middle of box">70,710.68</td><td data-l="x">4.849485</td><td data-l="middle views">16,601</td><td data-l="y (middle)">4.220134</td><td data-l="top-25 views">38,875</td><td data-l="y (top 25)">4.589670</td></tr><tr><td data-l="Box (followers)">1,00,000 to 5,00,000</td><td data-l="middle of box">223,606.80</td><td data-l="x">5.349485</td><td data-l="middle views">37,302</td><td data-l="y (middle)">4.571732</td><td data-l="top-25 views">93,116</td><td data-l="y (top 25)">4.969024</td></tr><tr><td data-l="Box (followers)">5,00,000 to 10,00,000</td><td data-l="middle of box">707,106.78</td><td data-l="x">5.849485</td><td data-l="middle views">109,882</td><td data-l="y (middle)">5.040927</td><td data-l="top-25 views">250,210</td><td data-l="y (top 25)">5.398305</td></tr></tbody></table><div class="kp-sum"><p>mean of x = (3.500000 + 4.349485 + 4.849485 + 5.349485 + 5.849485) / 5 = 4.779588</p><p>mean of y (middle) = 4.198215</p><p>mean of y (top 25) = 4.549751</p><p>Sxx = sum of (x - mean x)^2 = 3.296682</p><p>Sxy (middle) = sum of (x - mean x)(y - mean y) = 2.367071</p><p>Sxy (top 25) = 2.492409</p><p>slope (middle) = Sxy / Sxx = 2.367071 / 3.296682 = 0.7180</p><p>slope (top 25) = 2.492409 / 3.296682 = 0.7560</p><p>intercept (middle) = mean y - slope × mean x = 4.198215 - 0.7180 × 4.779588 = 0.7664</p><p>intercept (top 25) = 4.549751 - 0.7560 × 4.779588 = 0.9362</p><p>line at 1,000 followers (x = 3): middle = 10^(0.7664 + 3 × 0.7180) = 832.6</p><p>top 25 = 10^(0.9362 + 3 × 0.7560) = 1,600.7</p><p>middle(F) = 832.6 × (F / 1,000)^0.7180</p><p>top25(F) = 1,600.7 × (F / 1,000)^0.7560</p></div><h4>B. Followers, month by month</h4><div class="kp-sum"><p>average Reel = N1 × N2 = 478 × 10 = 4,780 views</p><p>views in a month = N6 × average Reel = 32 × 4,780 = 152,960</p><p>followers in a month, at least = 152,960 × 1 / 1,000 = 152.96</p><p>followers in a month, target = 152,960 × 2 / 1,000 = 305.92</p><p>month three, at least = 3 × 152.96 = 458.88 = 459</p><p>month three, target = 3 × 305.92 = 917.76 = 918</p><p>month six, at least = 6 × 152.96 = 917.76 = 918</p><p>month six, target = 6 × 305.92 = 1,835.52 = 1,836</p></div><h4>C. The view lines at month three</h4><div class="kp-sum"><p>account at month three, at least = 459 followers, which is under 1,000, so N1 holds</p><p>middle Reel = 478</p><p>top 25 over middle, at the small end of the line = 1,600.7 / 832.6 = 1.9225</p><p>where the top 25 start = 478 × 1.9225 = 919.0</p><p>less 20% = 919.0 × (1 - 0.20) = 735.2 = 735</p></div><h4>D. The view lines at month six</h4><div class="kp-sum"><p>account taken for month six = 1,032.48 followers. It is between our least (918) and our target (1,836), and just past 1,000, so the line holds</p><p>middle Reel = 832.6 × (1,032.48 / 1,000)^0.7180 = 832.6 × 1.0232 = 851.9 = 852</p><p>where the top 25 start = 1,600.7 × (1,032.48 / 1,000)^0.7560 = 1,600.7 × 1.0245 = 1,639.9</p><p>less 20% = 1,639.9 × (1 - 0.20) = 1,311.9 = 1,312</p></div><h4>E. After month six: where the line of followers bends</h4><div class="kp-sum"><p>average over middle, lowest case, from N5 (bottom half counted as 0, every slab at its lowest value):</p><p>0.50 × 0 + 0.25 × 1 + 0.15 × 2.4 + 0.09 × 7.4 + 0.01 × 128</p><p>= 0 + 0.25 + 0.36 + 0.666 + 1.28 = 2.556</p><p>average Reel of an account with F followers = larger of 4,780 and 2.556 × middle(F)</p><p>the second passes the first when middle(F) = 4,780 / 2.556 = 1,870.1</p><p>F = 1,000 × (1,870.1 / 832.6)^(1 / 0.7180) = 3,086 followers</p><p>until 3,086 followers every month adds the same 152.96 or 305.92</p><p>after it, Reel by Reel: F(next) = F + rate × average(F) / 1,000, 32 times a month</p></div><div class="kp-pair"><div><table><thead><tr><th>At least: month</th><th>Average Reel at the start of the month</th><th>Views in the month</th><th>Followers at the end</th></tr></thead><tbody><tr><td data-l="At least: month">1</td><td data-l="Average Reel at the start of the month">4,780</td><td data-l="Views in the month">152,960</td><td data-l="Followers at the end">153</td></tr><tr><td data-l="At least: month">2</td><td data-l="Average Reel at the start of the month">4,780</td><td data-l="Views in the month">152,960</td><td data-l="Followers at the end">306</td></tr><tr><td data-l="At least: month">3</td><td data-l="Average Reel at the start of the month">4,780</td><td data-l="Views in the month">152,960</td><td data-l="Followers at the end">459</td></tr><tr><td data-l="At least: month">4</td><td data-l="Average Reel at the start of the month">4,780</td><td data-l="Views in the month">152,960</td><td data-l="Followers at the end">612</td></tr><tr><td data-l="At least: month">5</td><td data-l="Average Reel at the start of the month">4,780</td><td data-l="Views in the month">152,960</td><td data-l="Followers at the end">765</td></tr><tr><td data-l="At least: month">6</td><td data-l="Average Reel at the start of the month">4,780</td><td data-l="Views in the month">152,960</td><td data-l="Followers at the end">918</td></tr><tr><td data-l="At least: month">9</td><td data-l="Average Reel at the start of the month">4,780</td><td data-l="Views in the month">152,960</td><td data-l="Followers at the end">1,377</td></tr><tr><td data-l="At least: month">12</td><td data-l="Average Reel at the start of the month">4,780</td><td data-l="Views in the month">152,960</td><td data-l="Followers at the end">1,836</td></tr><tr><td data-l="At least: month">15</td><td data-l="Average Reel at the start of the month">4,780</td><td data-l="Views in the month">152,960</td><td data-l="Followers at the end">2,294</td></tr><tr><td data-l="At least: month">18</td><td data-l="Average Reel at the start of the month">4,780</td><td data-l="Views in the month">152,960</td><td data-l="Followers at the end">2,753</td></tr><tr><td data-l="At least: month">21</td><td data-l="Average Reel at the start of the month">4,780</td><td data-l="Views in the month">154,738</td><td data-l="Followers at the end">3,214</td></tr><tr><td data-l="At least: month">24</td><td data-l="Average Reel at the start of the month">5,274</td><td data-l="Views in the month">171,598</td><td data-l="Followers at the end">3,712</td></tr><tr><td data-l="At least: month">27</td><td data-l="Average Reel at the start of the month">5,833</td><td data-l="Views in the month">189,644</td><td data-l="Followers at the end">4,262</td></tr><tr><td data-l="At least: month">30</td><td data-l="Average Reel at the start of the month">6,426</td><td data-l="Views in the month">208,797</td><td data-l="Followers at the end">4,869</td></tr><tr><td data-l="At least: month">33</td><td data-l="Average Reel at the start of the month">7,054</td><td data-l="Views in the month">229,081</td><td data-l="Followers at the end">5,536</td></tr><tr><td data-l="At least: month">36</td><td data-l="Average Reel at the start of the month">7,718</td><td data-l="Views in the month">250,519</td><td data-l="Followers at the end">6,266</td></tr></tbody></table></div><div><table><thead><tr><th>Target: month</th><th>Average Reel at the start of the month</th><th>Views in the month</th><th>Followers at the end</th></tr></thead><tbody><tr><td data-l="Target: month">1</td><td data-l="Average Reel at the start of the month">4,780</td><td data-l="Views in the month">152,960</td><td data-l="Followers at the end">306</td></tr><tr><td data-l="Target: month">2</td><td data-l="Average Reel at the start of the month">4,780</td><td data-l="Views in the month">152,960</td><td data-l="Followers at the end">612</td></tr><tr><td data-l="Target: month">3</td><td data-l="Average Reel at the start of the month">4,780</td><td data-l="Views in the month">152,960</td><td data-l="Followers at the end">918</td></tr><tr><td data-l="Target: month">4</td><td data-l="Average Reel at the start of the month">4,780</td><td data-l="Views in the month">152,960</td><td data-l="Followers at the end">1,224</td></tr><tr><td data-l="Target: month">5</td><td data-l="Average Reel at the start of the month">4,780</td><td data-l="Views in the month">152,960</td><td data-l="Followers at the end">1,530</td></tr><tr><td data-l="Target: month">6</td><td data-l="Average Reel at the start of the month">4,780</td><td data-l="Views in the month">152,960</td><td data-l="Followers at the end">1,836</td></tr><tr><td data-l="Target: month">9</td><td data-l="Average Reel at the start of the month">4,780</td><td data-l="Views in the month">152,960</td><td data-l="Followers at the end">2,753</td></tr><tr><td data-l="Target: month">12</td><td data-l="Average Reel at the start of the month">5,096</td><td data-l="Views in the month">168,613</td><td data-l="Followers at the end">3,711</td></tr><tr><td data-l="Target: month">15</td><td data-l="Average Reel at the start of the month">6,223</td><td data-l="Views in the month">205,411</td><td data-l="Followers at the end">4,868</td></tr><tr><td data-l="Target: month">18</td><td data-l="Average Reel at the start of the month">7,491</td><td data-l="Views in the month">246,713</td><td data-l="Followers at the end">6,264</td></tr><tr><td data-l="Target: month">21</td><td data-l="Average Reel at the start of the month">8,904</td><td data-l="Views in the month">292,699</td><td data-l="Followers at the end">7,926</td></tr><tr><td data-l="Target: month">24</td><td data-l="Average Reel at the start of the month">10,468</td><td data-l="Views in the month">343,546</td><td data-l="Followers at the end">9,883</td></tr><tr><td data-l="Target: month">27</td><td data-l="Average Reel at the start of the month">12,188</td><td data-l="Views in the month">399,422</td><td data-l="Followers at the end">12,166</td></tr><tr><td data-l="Target: month">30</td><td data-l="Average Reel at the start of the month">14,070</td><td data-l="Views in the month">460,495</td><td data-l="Followers at the end">14,804</td></tr><tr><td data-l="Target: month">33</td><td data-l="Average Reel at the start of the month">16,119</td><td data-l="Views in the month">526,924</td><td data-l="Followers at the end">17,830</td></tr><tr><td data-l="Target: month">36</td><td data-l="Average Reel at the start of the month">18,339</td><td data-l="Views in the month">598,869</td><td data-l="Followers at the end">21,277</td></tr></tbody></table></div></div></div></div></div>
+<div class="kp-s kp-text-s"><div class="kp-in kp-h"><h2>What is assumed, and why it was let through</h2></div><div class="kp-in"><div class="kp-b"><p><b>The average is ten times the middle (N2).</b> The page says 'roughly'. It is the only published figure for Instagram accounts of our size, and it is the figure the whole follower sum stands on. If the true multiple is 5, every follower number here halves.</p><p><b>The 2.56 comes from a YouTube Shorts page (N5).</b> No such cut-offs were found for Instagram. It was let through because it is the smallest assumption here: it is the lowest the multiple can be, and it only starts to matter at 3,086 followers, which the target road reaches in month eleven. It does not touch month three or month six.</p><p><b>The line through the five boxes.</b> Each box is placed at the middle of its two ends on a multiplying scale, and the line is straight on that scale. The page gives boxes, not single follower counts.</p><p><b>Where the top 25 start for accounts under 1,000 followers.</b> No page gives it. It is taken as the middle Reel times 1.92, the gap between the two lines at 1,000 followers.</p><p><b>1 and 2 followers for every 1,000 views (N4)</b> come from 16 creators who reported their own numbers.</p><p><b>A bigger account gets more views on its usual Reel.</b> The Innex boxes are a photo of many different accounts, not one account followed over time. It is used only after month six.</p><p><b>Month six is read at 1,032 followers,</b> between our least and our target for that month, because the boxes begin at 1,000.</p><p><b>Nobody unfollows,</b> and all 32 Reels a month go out on one account.</p></div></div></div>
+<div class="kp-s kp-text-s"><div class="kp-in kp-h"><h2>Checked against counts from outside</h2></div><div class="kp-in"><div class="kp-b"><p>Accounts that were worked on every day by a growth service gained 533 followers in their first 90 days in one count and 1,212 in another. Our 90 days are 459 to 918.</p></div></div></div>
+<div class="kp-s kp-text-s"><div class="kp-in kp-h"><h2>What we looked for and did not find</h2></div><div class="kp-in"><div class="kp-b"><ul><li>Where the top 25 start for Reels of accounts under 1,000 followers.</li><li>The average, not the middle, of Reel views for any box of followers. Only Reelyze's one sentence was found.</li><li>Followers gained for every 1,000 Reel views, from a large count. One page says plainly that no public benchmark exists.</li><li>How an Instagram account grows in its first six months without paid help.</li><li>The Instagram version of the top 25%, top 10% and top 1% cut-offs.</li></ul></div></div></div>
+<div class="kp-s kp-text-s"><div class="kp-in kp-h"><h2>The graphs</h2></div><div class="kp-in"><div class="kp-b"><div class="kp-pair"><div><figure><figcaption>Zoomed in: the first twelve months</figcaption><img src="media/followers-12-months.webp" width="1400" height="1167" alt="Zoomed in: the first twelve months" loading=lazy decoding="async"></figure></div><div><figure><figcaption>Zoomed out: three years</figcaption><img src="media/followers-3-years.webp" width="1400" height="1167" alt="Zoomed out: three years" loading=lazy decoding="async"></figure></div></div><p>An estimate worked out from published counts of other accounts. Not a count of our own.</p></div></div></div></section>
+<script>
+
+{for(const R of document.querySelectorAll('.kp:not([data-on])')){R.dataset.on=1;
+  const $=(s,e=R)=>e.querySelector(s),$$=(s,e=R)=>[...e.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  
+  const V=$('.kp-v video'),B=$('.kp-snd'),W=$('.kp-full');let held=false,ours=false;
+  const go=v=>{const p=v.play();if(p)p.catch(()=>{})},stop=v=>{if(!v.paused){ours=v===V;v.pause()}};
+  if(V){V.addEventListener('pause',()=>{if(!ours&&!V.ended)held=true;ours=false});V.addEventListener('play',()=>held=false);
+    V.addEventListener('volumechange',()=>B.hidden=!V.muted);
+    B.addEventListener('click',()=>{V.muted=false;V.volume=1;V.currentTime=0;B.hidden=true;go(V)});
+    W.addEventListener('click',()=>{V.muted=false;V.volume=1;B.hidden=true;try{const p=V.requestFullscreen?V.requestFullscreen():V.webkitEnterFullscreen();if(p)p.catch(()=>{})}catch(_){}go(V)})}
+  const seen=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){if(!calm&&!(v===V&&(held||V.ended)))go(v)}else if(document.fullscreenElement!==v)stop(v)}},{threshold:.35});
+  for(const v of $$('video'))seen.observe(v);
+  
+  for(const C of $$('.kp-car')){const T=$('.kp-rail',C),F=$$('figure',T),D=$$('.kp-dots span',C),[P,N]=$$('.kp-nav button',C),K=$('.kp-num',C);let at=0,view=false;
+    const x=i=>F[i].offsetLeft-F[0].offsetLeft,max=()=>T.scrollWidth-T.clientWidth;
+    const near=s=>{if(s>=max()-2)return F.length-1;let b=0;F.forEach((f,i)=>{if(Math.abs(x(i)-s)<Math.abs(x(b)-s))b=i});return b};
+    const show=()=>{K.textContent=(at+1)+'/'+F.length;D.forEach((d,i)=>d.classList.toggle('on',i===at));P.disabled=at===0;N.disabled=at===F.length-1};
+    const to=i=>{at=Math.max(0,Math.min(F.length-1,i));T.scrollTo({left:x(at),behavior:calm?'auto':'smooth'});show()};
+    let lock=0;const step=d=>{lock=Date.now()+600;to(at+d)};
+    T.addEventListener('scroll',()=>{if(Date.now()>lock){at=near(T.scrollLeft);show()}},{passive:true});
+    P.addEventListener('click',()=>step(-1));N.addEventListener('click',()=>step(1));
+    let s0=0,x0=0,on=false;
+    T.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;on=true;x0=e.clientX;s0=T.scrollLeft;T.classList.add('kp-drag');T.setPointerCapture(e.pointerId)});
+    T.addEventListener('pointermove',e=>{if(on)T.scrollLeft=s0-(e.clientX-x0)});
+    const end=e=>{if(!on)return;on=false;const m=e.clientX-x0,a=near(s0);const w=F[0].offsetWidth;to(Math.abs(m)<40?a:a-Math.sign(m)*Math.max(1,Math.round(Math.abs(m)/w)));lock=Date.now()+600;setTimeout(()=>T.classList.remove('kp-drag'),450)};
+    T.addEventListener('pointerup',end);T.addEventListener('pointercancel',end);T.addEventListener('dragstart',e=>e.preventDefault());
+    new IntersectionObserver(es=>{view=es[es.length-1].isIntersecting},{threshold:.6}).observe(T);
+    document.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'||e.altKey||e.ctrlKey||e.metaKey)return;const a=document.activeElement;if(!(C.contains(a)||(view&&(!a||a===document.body))))return;e.preventDefault();step(e.key==='ArrowRight'?1:-1)});
+    addEventListener('resize',()=>T.scrollTo({left:x(at)}));show()}
+}}
+</script>
+</body></html>
